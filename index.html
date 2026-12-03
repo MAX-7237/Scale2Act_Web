@@ -464,13 +464,20 @@ try {
   .has-sub { position: relative; }
   .has-sub > .navlink { display: inline-block; }
   .nav-drop {
-    display: none; position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+    position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: row; gap: 4px;
     background: #fff; border: 1px solid var(--line); border-radius: 12px;
-    box-shadow: 0 14px 34px rgba(22,24,43,.14); padding: 8px; min-width: 190px; z-index: 60;
+    box-shadow: 0 14px 34px rgba(22,24,43,.14); padding: 8px; z-index: 60;
+    visibility: hidden; opacity: 0;
+    transition: opacity .15s ease, visibility 0s linear .22s;
   }
-  .has-sub:hover .nav-drop, .has-sub:focus-within .nav-drop { display: block; }
+  /* invisible hover bridge so the menu survives the trip down from the nav link */
+  .nav-drop::before { content: ""; position: absolute; top: -14px; left: 0; right: 0; height: 14px; }
+  .has-sub:hover .nav-drop, .has-sub:focus-within .nav-drop {
+    visibility: visible; opacity: 1; transition-delay: 0s;
+  }
   .nav-drop a {
-    display: block; padding: 9px 14px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    display: inline-block; padding: 9px 14px; border-radius: 8px; font-size: 14px; font-weight: 600;
     color: var(--muted); text-decoration: none; white-space: nowrap;
   }
   .nav-drop a:hover { background: var(--chip); color: var(--ink); }
