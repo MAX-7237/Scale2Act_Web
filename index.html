@@ -25,6 +25,10 @@
     font-family: "Helvetica Neue", "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
     background: var(--bg); color: var(--ink); line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    background-image: url("assets/bg_collage.jpg");
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center top;
   }
   .container { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
 
@@ -35,8 +39,8 @@
     border-bottom: 1px solid var(--line);
   }
   nav .container { display: flex; align-items: center; gap: 22px; height: 54px; overflow-x: auto; }
-  nav .brand { font-weight: 800; font-size: 17px; white-space: nowrap; }
-  nav .brand span { color: var(--accent); }
+  nav .brand { display: flex; align-items: center; white-space: nowrap; }
+  nav .brand img { height: 30px; width: auto; display: block; }
   nav a.navlink {
     color: var(--muted); text-decoration: none; font-size: 13.5px; font-weight: 600;
     white-space: nowrap; padding: 4px 2px; border-bottom: 2px solid transparent;
@@ -44,7 +48,9 @@
   nav a.navlink:hover { color: var(--ink); border-bottom-color: var(--accent); }
 
   /* ---------- hero ---------- */
-  header.hero { padding: 66px 0 30px; text-align: center; }
+  header.hero { padding: 44px 0 30px; text-align: center; }
+  .hero-logo { width: min(400px, 78vw); margin: 0 auto 26px; display: block;
+               filter: drop-shadow(0 6px 18px rgba(22,24,43,.12)); }
   .venue-tag {
     display: inline-block; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase;
     color: var(--accent); border: 1px solid var(--accent); border-radius: 999px;
@@ -201,7 +207,7 @@
 
 <nav>
   <div class="container">
-    <div class="brand">Scale<span>2</span>Act</div>
+    <a class="brand" href="#" style="text-decoration:none;"><img src="assets/logo.png" alt="Scale2Act logo"></a>
     <a class="navlink" href="#abstract">Abstract</a>
     <a class="navlink" href="#study">Study</a>
     <a class="navlink" href="#forge">Forge</a>
@@ -215,6 +221,7 @@
 
 <header class="hero">
   <div class="container">
+    <img class="hero-logo" src="assets/logo.png" alt="Scale2Act">
     <div class="venue-tag">ICML 2027 Submission · Anonymous Draft</div>
     <h1><span class="gradient">Scale2Act</span>: Exploring Efficient Embodied Pretraining Recipe with Egocentric and Robot Experience</h1>
     <p class="subtitle">A controlled study of embodied pretraining recipes, a unified data curation pipeline, a curated dataset family, and a world-action model — turning egocentric human experience into robot capability.</p>
