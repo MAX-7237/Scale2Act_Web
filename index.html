@@ -474,6 +474,8 @@ try {
     color: var(--muted); text-decoration: none; white-space: nowrap;
   }
   .nav-drop a:hover { background: var(--chip); color: var(--ink); }
+  .nav-drop.compact { min-width: 0; }
+  .nav-drop.compact a { text-align: center; }
   .split-h {
     display: grid; grid-template-columns: minmax(220px, 1fr) 1.6fr; gap: 48px; align-items: end;
     margin: 64px 0 22px; scroll-margin-top: 88px;
@@ -527,7 +529,14 @@ try {
   <div class="container">
     <a class="brand" href="#" style="text-decoration:none;"><img src="assets/logo.png" alt="Scale2Act logo" width="2168" height="462"></a>
     <a class="navlink" href="#abstract">Abstract</a>
-    <a class="navlink" href="#study">Study</a>
+    <div class="has-sub">
+      <a class="navlink" href="#study">Study ▾</a>
+      <div class="nav-drop compact">
+        <a href="#study-p1">P1</a>
+        <a href="#study-p2">P2</a>
+        <a href="#study-p3">P3</a>
+      </div>
+    </div>
     <a class="navlink" href="#forge">Forge</a>
     <a class="navlink" href="#atlas">Atlas</a>
     <div class="has-sub">
@@ -662,8 +671,13 @@ try {
 <section id="study">
   <div class="container">
     <div class="sec-head">
-      <h2><span class="tick">▍</span>Scale2Act-Study: Six Controlled Study Axes</h2>
-      <p class="sec-sub">Each axis varies one recipe choice under a shared evaluation protocol: RoboTwin downstream SFT, 50 tasks × 50 trials per setting (2,500 trials), reporting Clean (C2C) and Randomized (C2R) success rates.</p>
+      <h2><span class="tick">▍</span>Scale2Act-Study: Three Core Questions</h2>
+      <p class="sec-sub">Six controlled study axes organized around three connected questions. Each axis varies one recipe choice under a shared protocol: RoboTwin downstream SFT, 50 tasks × 50 trials per setting (2,500 trials), reporting Clean (C2C) and Randomized (C2R) success rates.</p>
+    </div>
+
+    <div class="split-h" id="study-p1">
+      <h3>P1 · Selection Criteria</h3>
+      <p><em>What criteria should be used to select egocentric and robot data for pretraining?</em> Coverage studies comparing selection recipes at equal duration budgets.</p>
     </div>
 
     <div class="findings">
@@ -700,7 +714,14 @@ try {
           </figure>
         </div>
       </details>
+    </div>
 
+    <div class="split-h" id="study-p2">
+      <h3>P2 · Supervision Signals</h3>
+      <p><em>What supervision signals should egocentric data provide for pretraining?</em> Ego-action loss weighting and the coordinate frame of end-effector targets.</p>
+    </div>
+
+    <div class="findings">
       <details class="finding">
         <summary>
           <span class="num">02</span>
@@ -731,7 +752,14 @@ try {
           </div>
         </div>
       </details>
+    </div>
 
+    <div class="split-h" id="study-p3">
+      <h3>P3 · Integration Recipe</h3>
+      <p><em>How can egocentric and robot data be effectively integrated into pretraining?</em> Training order, the Ego:Robot ratio response surface, data scaling at fixed composition, and transfer across model scales.</p>
+    </div>
+
+    <div class="findings">
       <details class="finding">
         <summary>
           <span class="num">03</span>
