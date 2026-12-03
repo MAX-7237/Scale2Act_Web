@@ -30,6 +30,8 @@ try {
     --line: #e4e7ef;
     --chip: #eef1f7;
     --hero-rgb: 255,255,255;
+    --hero-edge: .3;
+    --hero-center: .88;
     --nav-bg: rgba(255,255,255,.92);
     --control-bg: rgba(255,255,255,.94);
     --control-border: #bfc4ce;
@@ -56,6 +58,8 @@ try {
     --line: #343840;
     --chip: #252a33;
     --hero-rgb: 16,17,19;
+    --hero-edge: .55;
+    --hero-center: .92;
     --nav-bg: rgba(16,17,19,.94);
     --control-bg: rgba(25,27,32,.96);
     --control-border: #737b87;
@@ -103,7 +107,7 @@ try {
   .theme-toggle .icon-sun { display: none; }
   [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
   [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
-  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, .table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
   /* ---------- hero ---------- */
   header.hero {
@@ -154,7 +158,7 @@ try {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:
       linear-gradient(180deg, rgb(var(--hero-rgb)) 0%, rgba(var(--hero-rgb),.08) 15%, rgba(var(--hero-rgb),.08) 85%, rgb(var(--hero-rgb)) 100%),
-      linear-gradient(90deg, rgba(var(--hero-rgb),.3), rgba(var(--hero-rgb),.88) 30%, rgba(var(--hero-rgb),.88) 70%, rgba(var(--hero-rgb),.3));
+      linear-gradient(90deg, rgba(var(--hero-rgb),var(--hero-edge)), rgba(var(--hero-rgb),var(--hero-center)) 30%, rgba(var(--hero-rgb),var(--hero-center)) 70%, rgba(var(--hero-rgb),var(--hero-edge)));
   }
   .hero-logo { width: min(560px, 100%); height: auto; margin: 0 auto 34px; display: block; }
   .hero-panel {
@@ -260,8 +264,9 @@ try {
   }
   .pill.gain { background: var(--gain-bg); color: var(--gain-ink); }
 
+  .table-scroll { overflow-x: auto; margin: 14px 0 6px; }
   table.res {
-    width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: 14px;
+    width: 100%; border-collapse: collapse; font-size: 14px;
     background: var(--card);
   }
   table.res caption { caption-side: top; text-align: left; font-size: 13px; color: var(--muted); padding-bottom: 8px; }
@@ -309,54 +314,58 @@ try {
   .step h3 { font-size: 15.5px; margin-bottom: 5px; }
   .step p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
 
-  /* ---------- atlas data dashboard (dark panel) ---------- */
+  /* ---------- data mixture dashboard ---------- */
   .atlas-dash {
-    background: #131a2e; border-radius: 22px; padding: 40px 36px 30px;
-    color: #eef1f7; margin-top: 8px;
-    border: 1px solid rgba(22,24,43,.2); box-shadow: 0 20px 50px rgba(22,24,43,.18);
+    background: var(--card); border-radius: 22px; padding: 40px 36px 30px;
+    color: var(--ink); margin-top: 8px;
+    border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(22,24,43,.06);
   }
-  .dash-cols { display: grid; grid-template-columns: 1fr auto 1fr; gap: 28px; align-items: center; }
+  .dash-cols { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,400px) minmax(0,1fr); gap: 28px; align-items: center; }
   .dash-head {
-    font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-    color: rgba(238,241,247,.55); margin-bottom: 14px;
+    font-family: "Times New Roman", Times, "Liberation Serif", serif;
+    font-size: 23px; font-weight: 700; letter-spacing: .02em;
+    color: var(--ink); margin-bottom: 14px;
   }
-  .dash-side { display: flex; flex-direction: column; gap: 12px; }
+  .dash-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .dash-card {
     --c: #4A90E2;
-    background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.10);
+    background: var(--bg); border: 1px solid var(--line);
     border-radius: 14px; padding: 15px 18px 13px; cursor: default;
     transition: background .18s ease, border-color .18s ease, transform .18s ease;
   }
   .dash-card.active {
-    background: rgba(255,255,255,.12); border-color: var(--c);
+    background: var(--chip); border-color: var(--c);
     transform: translateY(-2px);
   }
-  .dc-top { display: flex; align-items: baseline; gap: 9px; }
+  .dc-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px; }
   .dc-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--c); flex-shrink: 0; transform: translateY(1px); }
   .dc-top b { font-size: 15.5px; letter-spacing: .01em; }
-  .dc-pct { margin-left: auto; font-size: 15px; font-weight: 800; color: var(--c); }
-  .dc-hrs { font-size: 13px; color: rgba(238,241,247,.75); margin: 3px 0 6px 20px; }
-  .dash-card p { font-size: 12.5px; line-height: 1.55; color: rgba(238,241,247,.6); margin: 0 0 2px 20px; }
-  .dash-center { text-align: center; }
-  .dash-center svg { width: min(400px, 88vw); height: auto; display: block; margin: 0 auto; }
-  .dash-foot { font-size: 13px; color: rgba(238,241,247,.6); margin-top: 10px; }
-  .dash-foot b { color: #eef1f7; }
+  .dc-pct { margin-left: auto; font-size: 15px; font-weight: 800; color: var(--ink); }
+  .dc-hrs { font-size: 13px; color: var(--copy); margin: 3px 0 6px 20px; }
+  .dash-card p { font-size: 12.5px; line-height: 1.55; color: var(--muted); margin: 0 0 2px 20px; }
+  .dash-center { text-align: center; min-width: 0; }
+  .dash-center svg { width: 100%; max-width: 400px; height: auto; display: block; margin: 0 auto; }
+  #sigmaDonut text { fill: var(--muted); }
+  #sigmaDonut .donut-value { fill: var(--ink); }
+  #sigmaDonut .donut-ring-label { fill: #fff; }
+  .dash-foot { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .dash-foot b { color: var(--ink); }
   .seg { transition: opacity .18s ease; cursor: pointer; }
-  .seg.dim { opacity: .18; }
+  .seg.dim[data-key] { opacity: .18; }
   .dash-card { cursor: pointer; }
   .dash-detail {
-    margin-top: 26px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.10);
+    margin-top: 26px; background: var(--bg); border: 1px solid var(--line);
     border-radius: 16px; padding: 22px 26px; min-height: 96px;
   }
   .dash-detail h4 { font-size: 17px; margin-bottom: 4px; }
   .dash-detail h4 .dom { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
     padding: 3px 9px; border-radius: 999px; margin-left: 10px; vertical-align: 2px; }
-  .dash-detail .dom.ego { background: rgba(74,144,226,.22); color: #9dc0ea; }
-  .dash-detail .dom.robot { background: rgba(201,79,79,.22); color: #efa89b; }
+  .dash-detail .dom.ego { background: rgba(74,144,226,.12); color: var(--accent); }
+  .dash-detail .dom.robot { background: rgba(201,79,79,.12); color: var(--c-sigma); }
   .dd-stats { display: flex; flex-wrap: wrap; gap: 26px; margin: 12px 0 8px; }
   .dd-stat .v { font-size: 21px; font-weight: 800; }
-  .dd-stat .l { font-size: 11.5px; color: rgba(238,241,247,.55); letter-spacing: .04em; }
-  .dash-detail p { font-size: 13.5px; line-height: 1.6; color: rgba(238,241,247,.72); margin: 6px 0 0; }
+  .dd-stat .l { font-size: 11.5px; color: var(--muted); letter-spacing: .04em; }
+  .dash-detail p { font-size: 13.5px; line-height: 1.6; color: var(--copy); margin: 6px 0 0; }
   @media (max-width: 900px) {
     .dash-cols { grid-template-columns: 1fr; }
     .dash-center { order: -1; }
@@ -385,6 +394,23 @@ try {
   footer { border-top: 1px solid var(--line); margin-top: 54px; padding: 30px 0 54px;
            text-align: center; color: var(--muted); font-size: 13.5px; }
   footer a { color: var(--accent); text-decoration: none; }
+
+  /* Dark surfaces preserve the contrast of diagrams and component accents. */
+  [data-theme="dark"] .hero-logo {
+    background: #fff; border-radius: 4px; box-shadow: 0 0 0 12px #fff;
+  }
+  [data-theme="dark"] nav .brand img {
+    background: #fff; border-radius: 3px; box-shadow: 0 0 0 4px #fff;
+  }
+  [data-theme="dark"] .col { border-color: var(--line); }
+  [data-theme="dark"] .col.c-study { background: #19283d; }
+  [data-theme="dark"] .col.c-forge { background: #172e23; }
+  [data-theme="dark"] .col.c-atlas { background: #332c17; }
+  [data-theme="dark"] .col.c-sigma { background: #342027; }
+  [data-theme="dark"] .step.tint-forge { background: #17271f; border-color: #315641; }
+  [data-theme="dark"] .step.tint-sigma { background: #2c1e24; border-color: #60404a; }
+  [data-theme="dark"] .step .ico { background: #244031; }
+  [data-theme="dark"] .step.tint-sigma .ico { background: #4c2c36; }
 
   /* ---------- global scale-up (nav & typography) ---------- */
   nav .container { height: 68px; gap: 30px; max-width: 1280px; }
@@ -434,6 +460,9 @@ try {
   .subtitle { font-size: clamp(20px, 2.6vw, 28px); line-height: 1.45; }
 
   @media (max-width: 640px) {
+    .nav-shell { gap: 12px; padding-inline: 16px; }
+    .theme-toggle { width: 44px; padding: 10px; }
+    .theme-label { display: none; }
     header.hero { padding: 48px 0 68px; }
     .hero-panel { padding: 12px 0 20px; }
     .hero-logo { margin-bottom: 28px; }
@@ -447,12 +476,15 @@ try {
     .film-group::after { bottom: 3px; }
     .hero::before {
       background:
-        linear-gradient(180deg, #fff, rgba(255,255,255,.16) 15%, rgba(255,255,255,.16) 85%, #fff),
-        linear-gradient(90deg, rgba(255,255,255,.55), rgba(255,255,255,.84) 25%, rgba(255,255,255,.84) 75%, rgba(255,255,255,.55));
+        linear-gradient(180deg, rgb(var(--hero-rgb)), rgba(var(--hero-rgb),.16) 15%, rgba(var(--hero-rgb),.16) 85%, rgb(var(--hero-rgb))),
+        linear-gradient(90deg, rgba(var(--hero-rgb),.55), rgba(var(--hero-rgb),.84) 25%, rgba(var(--hero-rgb),.84) 75%, rgba(var(--hero-rgb),.55));
     }
     .hero-motion { right: 16px; bottom: 16px; }
     details.finding summary { gap: 10px; }
     .card { padding: 20px; }
+    .atlas-dash { padding: 24px 16px; }
+    .dash-card { padding-inline: 12px; }
+    .dash-detail { padding: 18px 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -464,6 +496,7 @@ try {
 <body>
 
 <nav>
+ <div class="nav-shell">
   <div class="container">
     <a class="brand" href="#" style="text-decoration:none;"><img src="assets/logo.png" alt="Scale2Act logo" width="2168" height="462"></a>
     <a class="navlink" href="#abstract">Abstract</a>
@@ -475,6 +508,12 @@ try {
     <a class="navlink" href="#realworld">Real World</a>
     <a class="navlink" href="#citation">Citation</a>
   </div>
+  <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme" hidden>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <span class="theme-label">Dark</span>
+  </button>
+ </div>
 </nav>
 
 <header class="hero">
@@ -607,6 +646,7 @@ try {
         </summary>
         <div class="body">
           <p>Four selection recipes (M = motion-balanced; MS = + scene features; MSI = + instruction features) each select 350 h egocentric + 250 h robot data for sequential Ego→Robot pretraining. MSI improves both motion and scene coverage in all seven source snapshots, and attains the best downstream success.</p>
+          <div class="table-scroll" role="region" aria-label="Results table" tabindex="0">
           <table class="res">
             <caption>Downstream policy success of selection recipes (SR %, 2,500 trials per setting). † task-normalized duration cost.</caption>
             <thead><tr><th>Metric</th><th>M</th><th>MS</th><th>MSI<sup>†</sup></th><th>MSI</th></tr></thead>
@@ -615,6 +655,7 @@ try {
               <tr><td>C2R ↑</td><td>31.08</td><td>33.24</td><td>34.00</td><td class="best">34.04</td></tr>
             </tbody>
           </table>
+          </div>
           <div class="pill-row">
             <span class="pill gain">MSI vs M: +1.20 C2C</span>
             <span class="pill gain">MSI vs M: +2.96 C2R</span>
@@ -638,6 +679,7 @@ try {
         </summary>
         <div class="body">
           <p>With 100 h Ego + 20 h Robot data, we vary the Ego-action weight λ<sub>E</sub> in L<sub>E</sub> = L<sub>video</sub> + λ<sub>E</sub>L<sub>action</sub>. Moderate supervision (0.1) is best in Clean; full weight (1.0) is best in Randomized — a genuine action/video trade-off confirmed by held-out losses and gradient-cosine diagnostics. Expressing Ego and Robot end-effector targets in a shared camera-coordinate frame further improves Randomized success by +0.92 pp.</p>
+          <div class="table-scroll" role="region" aria-label="Results table" tabindex="0">
           <table class="res">
             <caption>Ego-action weight vs downstream success (sequential E→R, Camera coordinates; 2,500 trials per setting).</caption>
             <thead><tr><th>λ<sub>E</sub></th><th>Clean (%) ↑</th><th>Randomized (%) ↑</th></tr></thead>
@@ -648,6 +690,7 @@ try {
               <tr><td>1.0</td><td>87.08</td><td class="best">31.60</td></tr>
             </tbody>
           </table>
+          </div>
           <div class="pill-row">
             <span class="pill gain">λ=0.1: +2.00 Clean, +3.20 Rand</span>
             <span class="pill gain">λ=1.0: +0.88 Clean, +3.56 Rand</span>
@@ -667,6 +710,7 @@ try {
         </summary>
         <div class="body">
           <p>Comparing sequential (Ego pass then Robot pass) with joint (mixed-domain single pass) pretraining at 100 h Ego / 50 h Robot nominal budgets, followed by identical RoboTwin SFT.</p>
+          <div class="table-scroll" role="region" aria-label="Results table" tabindex="0">
           <table class="res">
             <caption>Pretraining order vs downstream success (2,500 trials per setting).</caption>
             <thead><tr><th>Recipe</th><th>Clean (%) ↑</th><th>Randomized (%) ↑</th></tr></thead>
@@ -675,6 +719,7 @@ try {
               <tr><td>Joint E+R</td><td class="best">86.64</td><td class="best">22.28</td></tr>
             </tbody>
           </table>
+          </div>
           <div class="pill-row"><span class="pill gain">Joint: +0.56 Clean, +1.36 Rand</span></div>
         </div>
       </details>
@@ -731,6 +776,7 @@ try {
         </summary>
         <div class="body">
           <p>For each backbone we compare SFT-only with 100 h Ego → 50 h Robot pretraining before the same SFT. Pretraining helps both, but the pretrained 1.3B model (87.16%) outperforms the pretrained 5B model (86.08%) — evaluate pretraining benefits within each backbone rather than assuming scale wins.</p>
+          <div class="table-scroll" role="region" aria-label="Results table" tabindex="0">
           <table class="res">
             <caption>Model scale and C2C success (%, 2,500 trials per setting).</caption>
             <thead><tr><th>Backbone</th><th>SFT-only</th><th>E→R + SFT</th><th>Gain</th></tr></thead>
@@ -739,6 +785,7 @@ try {
               <tr><td>Wan2.2-TI2V-5B</td><td>85.40</td><td class="best">86.08</td><td>+0.68</td></tr>
             </tbody>
           </table>
+          </div>
         </div>
       </details>
 
@@ -948,6 +995,33 @@ try {
 
 <script>
 (() => {
+  const root = document.documentElement;
+  const toggle = document.querySelector('.theme-toggle');
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(theme) {
+    const dark = theme === 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    const label = dark ? 'Switch to light theme' : 'Switch to dark theme';
+    toggle.setAttribute('aria-label', label);
+    toggle.setAttribute('aria-pressed', String(dark));
+    toggle.title = label;
+    toggle.querySelector('.theme-label').textContent = dark ? 'Light' : 'Dark';
+    themeColor.content = dark ? '#101113' : '#ffffff';
+  }
+
+  applyTheme(root.dataset.theme);
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    try { localStorage.setItem('scale2act-theme', root.dataset.theme); } catch (_) {}
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === 'scale2act-theme') applyTheme(event.newValue);
+  });
+})();
+
+(() => {
   const hero = document.querySelector('.hero');
   const scenes = hero.querySelector('.hero-scenes');
   scenes.querySelectorAll('.film-group').forEach((group, row) => {
@@ -1122,21 +1196,24 @@ try {
     t.textContent = str; svg.appendChild(t); return t;
   }
 
-  var GAP = 0.9, totalH = 6446.38, a = 0;
+  // Ego (blue) sweeps the LEFT half (counter-clockwise from top); Robot (red) the RIGHT half.
+  var GAP = 0.9, totalH = 6446.38;
+  var a = -(3364.35 / totalH * 360);   // Ego group starts here and ends at top
   OUTER.forEach(function (s) {
     var span = s[1] / totalH * 360;
     addPath(ring(118, 168, a + GAP / 2, a + span - GAP / 2), s[2], s[0], s[0]);
     a += span;
   });
-  var a0 = 0;
+  var a0 = -(50.8 / 100 * 360);   // Ego inner arc on the left
   INNER.forEach(function (s) {
     var span = s[1] / 100 * 360;
     addPath(ring(74, 112, a0 + GAP / 2, a0 + span - GAP / 2), s[2], null, s[0]);
     var mid = a0 + span / 2, lp = polar(93, mid);
-    addText(lp[0], lp[1] + 5, s[0] === 'ego' ? 'Ego' : 'Robot', 15, '#fff', 700);
+    addText(lp[0], lp[1] + 5, s[0] === 'ego' ? 'Ego' : 'Robot', 15, '#fff', 700).setAttribute('class', 'donut-ring-label');
     a0 += span;
   });
   var c1 = addText(CX, CY - 10, '6,446 h', 30, '#fff', 800);
+  c1.setAttribute('class', 'donut-value');
   var c2 = addText(CX, CY + 16, 'curated Ego + Robot', 12, 'rgba(238,241,247,.65)');
   addText(CX, CY + 34, '803K episodes', 11, 'rgba(238,241,247,.45)');
 
