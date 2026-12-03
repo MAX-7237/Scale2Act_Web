@@ -82,26 +82,29 @@
   .btn.disabled:hover { transform: none; box-shadow: none; }
 
   /* ---------- sections ---------- */
-  section { padding: 52px 0 12px; }
-  .sec-head { margin-bottom: 10px; text-align: center; }
+  section { padding: 86px 0 14px; scroll-margin-top: 56px; }
+  .sec-head { margin-bottom: 14px; text-align: center; }
   h2 {
     font-family: "Times New Roman", Times, "Liberation Serif", "STSong", serif;
-    font-size: 32px; font-weight: 700; letter-spacing: .01em;
+    font-size: 36px; font-weight: 700; letter-spacing: .02em;
   }
   h2 .tick { display: none; }
-  .sec-sub { color: var(--muted); font-size: 15px; margin: 8px auto 22px; max-width: 760px; }
+  .sec-sub { color: var(--muted); font-size: 15.5px; line-height: 1.7; margin: 12px auto 34px; max-width: 720px; }
 
+  .prose { max-width: 820px; margin: 0 auto; }
+  .prose p { font-size: 16.5px; line-height: 1.85; color: #2c3140; text-align: justify; }
+
+  figure { margin: 16px 0; }
   figure img, .card img {
     width: 100%; border-radius: 12px; border: 1px solid var(--line);
-    box-shadow: 0 10px 30px rgba(22,24,43,.07); display: block; background: #fff;
+    box-shadow: 0 12px 34px rgba(22,24,43,.06); display: block; background: #fff;
   }
-  figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; text-align: center; }
+  figcaption { font-size: 13.5px; color: var(--muted); margin-top: 14px; text-align: center; }
 
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-    padding: 26px 28px; box-shadow: 0 4px 14px rgba(22,24,43,.04);
+    padding: 30px 32px; box-shadow: 0 4px 16px rgba(22,24,43,.035);
   }
-  .abstract p { font-size: 15.5px; color: #33384a; text-align: justify; }
 
   /* ---------- findings ---------- */
   .findings { display: flex; flex-direction: column; gap: 14px; }
@@ -150,25 +153,41 @@
   table.res .best { font-weight: 800; color: var(--accent); }
 
   /* ---------- pipeline / atlas ---------- */
-  .pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-  .stage { border-radius: 13px; padding: 18px; color: #fff; }
-  .stage h3 { font-size: 16.5px; margin-bottom: 6px; }
-  .stage p { font-size: 13px; opacity: .93; line-height: 1.55; }
-  .stage.study { background: var(--c-study); }
-  .stage.forge { background: var(--c-forge); }
-  .stage.atlas { background: var(--c-atlas); }
-  .stage.sigma { background: var(--c-sigma); }
-
-  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-  .step {
-    background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 18px;
+  /* ---------- component columns (pastel panels) ---------- */
+  .cols4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+  .col { border-radius: 16px; padding: 26px 24px 24px; border: 1px solid rgba(22,24,43,.06); }
+  .col.c-study { background: #eef4fc; }
+  .col.c-forge { background: #ecf9f1; }
+  .col.c-atlas { background: #fdf6e0; }
+  .col.c-sigma { background: #fdeef0; }
+  .col-tag {
+    display: inline-flex; align-items: center; gap: 8px; background: #fff;
+    border: 1.2px solid #2b2f3a; border-radius: 8px; padding: 5px 13px 5px 6px;
+    font-size: 12.5px; font-weight: 800; letter-spacing: .12em;
   }
+  .col-tag .n {
+    display: inline-flex; width: 21px; height: 21px; border-radius: 50%;
+    background: #16182b; color: #fff; align-items: center; justify-content: center; font-size: 12px;
+  }
+  .col h3 {
+    font-family: "Times New Roman", Times, "Liberation Serif", serif;
+    font-size: 20px; margin: 16px 0 8px; letter-spacing: .01em;
+  }
+  .col p { font-size: 13.5px; color: #3c4152; line-height: 1.65; }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .step {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px;
+  }
+  .step.tint-forge { background: #f4fbf7; border-color: #dcefe3; }
+  .step.tint-sigma { background: #fdf4f5; border-color: #f4dfe1; }
   .step .ico {
     width: 34px; height: 34px; border-radius: 9px; background: #e9f3ec; color: var(--c-forge);
     display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; margin-bottom: 10px;
   }
+  .step.tint-sigma .ico { background: #f9e7e9; color: var(--c-sigma); }
   .step h3 { font-size: 15.5px; margin-bottom: 5px; }
-  .step p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+  .step p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
 
   .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 18px 0; }
   .stat {
@@ -237,7 +256,7 @@
     <div class="sec-head">
       <h2><span class="tick">▍</span>Abstract</h2>
     </div>
-    <div class="card abstract">
+    <div class="prose">
       <p>
         Egocentric human data offers a scalable source of manipulation experience for robot learning, yet how to integrate human experience with robot demonstrations for scalable embodied pretraining remains insufficiently explored. In Scale2Act, we conduct a series of experiments, collectively termed <b>Scale2Act-Study</b>, to systematically investigate data characteristics, the use of human experience, and pretraining strategies for efficient and scalable embodied learning. Building on these findings, we develop <b>Scale2Act-Forge</b>, a unified data curation pipeline that transforms human and robot experience into high-quality, diverse, and finely annotated datasets. With our pipeline, we transform publicly available egocentric human and robot demonstrations into <b>Scale2Act-Atlas</b>, a family of curated datasets covering diverse manipulation tasks with temporally aligned event annotations. Following the pretraining recipe established by Scale2Act-Study, we train <b>Scale2Act-Σ</b> on data from Scale2Act-Atlas. We will release our code, model checkpoints, and curated datasets to support future research, hoping that these efforts will guide the efficient and scalable integration of human experience into embodied pretraining.
       </p>
@@ -251,6 +270,37 @@
       <img src="assets/teaser.png" alt="Overview of Scale2Act">
       <figcaption><b>Overview of Scale2Act.</b> Controlled studies (Study) inform data curation (Forge), yielding curated datasets (Atlas) and a pretrained world-action model (Σ). Bottom panels illustrate event-level annotations and real-robot training demonstrations.</figcaption>
     </figure>
+  </div>
+</section>
+
+<section id="components">
+  <div class="container">
+    <div class="sec-head">
+      <h2>Four Components, One Recipe</h2>
+      <p class="sec-sub">Study informs curation; curation yields datasets; datasets train the model.</p>
+    </div>
+    <div class="cols4">
+      <div class="col c-study">
+        <span class="col-tag"><span class="n">1</span>STUDY</span>
+        <h3>Scale2Act-Study</h3>
+        <p>Six controlled study axes — data diversity, ego action supervision, training order, data ratio, data &amp; model scale — each tied to downstream policy success on RoboTwin.</p>
+      </div>
+      <div class="col c-forge">
+        <span class="col-tag"><span class="n">2</span>FORGE</span>
+        <h3>Scale2Act-Forge</h3>
+        <p>A unified curation pipeline: source-specific quality control, budgeted MSI diversity selection, event-level segmentation &amp; instruction refinement, native-time adaptation.</p>
+      </div>
+      <div class="col c-atlas">
+        <span class="col-tag"><span class="n">3</span>ATLAS</span>
+        <h3>Scale2Act-Atlas</h3>
+        <p>A curated dataset family from five public egocentric and robot sources — diverse, high-quality, with temporally aligned event annotations at multiple budgets.</p>
+      </div>
+      <div class="col c-sigma">
+        <span class="col-tag"><span class="n">4</span>MODEL</span>
+        <h3>Scale2Act-Σ</h3>
+        <p>A world-action model pretrained on curated human + robot experience following the Study recipe, evaluated in RoboTwin &amp; RoboDojo and deployed on a real dual-arm robot.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -420,22 +470,22 @@
       <p class="sec-sub">Forge turns heterogeneous human and robot episodes into curated, annotated training data through four stages.</p>
     </div>
     <div class="steps">
-      <div class="step">
+      <div class="step tint-forge">
         <div class="ico">①</div>
         <h3>Source-specific quality control</h3>
         <p>Video readability, temporal consistency, action-schema and trajectory validity, camera-motion and hand-track coverage for egocentric sources. Thresholds are per-source; reports record acceptance and failure reasons.</p>
       </div>
-      <div class="step">
+      <div class="step tint-forge">
         <div class="ico">②</div>
         <h3>MSI diversity selection</h3>
         <p>Budgeted greedy selection maximizing marginal motion–scene–instruction coverage gain per actual second: F<sub>MSI</sub> = ⅓(C<sub>V</sub> + C<sub>T</sub> + C<sub>D</sub>), per-source duration budgets, complete episodes.</p>
       </div>
-      <div class="step">
+      <div class="step tint-forge">
         <div class="ico">③</div>
         <h3>Event segmentation &amp; instruction refinement</h3>
         <p>A VLM segments episodes into manipulation events with timestamps and provisional instructions; optional neighbor-context refinement corrects action, object, and destination labels.</p>
       </div>
-      <div class="step">
+      <div class="step tint-forge">
         <div class="ico">④</div>
         <h3>Native-time adaptation</h3>
         <p>Training windows bind to segment-local instructions on native timestamps; validity masks exclude padded targets; human and robot end-effector targets share the camera-coordinate convention. Versioned manifests make every build reproducible.</p>
@@ -511,17 +561,17 @@
       <p class="sec-sub">Bimanual manipulation on an AgileX dual-arm platform, adapted from the Diversity-v2 pretrained checkpoint (robot-stage step 12,892).</p>
     </div>
     <div class="steps">
-      <div class="step">
+      <div class="step tint-sigma">
         <div class="ico">🌀</div>
         <h3>Directional towel folding</h3>
         <p>Fold a towel in a specified order of directions — tests instruction-conditioned sequencing, not just final state.</p>
       </div>
-      <div class="step">
+      <div class="step tint-sigma">
         <div class="ico">🥬</div>
         <h3>Ordered vegetable placement</h3>
         <p>Place vegetables into matching slots in an instructed sequence — tests ordering compliance under closed-loop control.</p>
       </div>
-      <div class="step">
+      <div class="step tint-sigma">
         <div class="ico">📊</div>
         <h3>Protocol</h3>
         <p>1,500 training episodes + 194 episode-disjoint validation episodes (LeRobot-v3 AgileX subset, head + wrist cameras); 10 epochs, effective batch 1,024, lr 10<sup>−4</sup>.</p>
