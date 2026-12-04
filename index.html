@@ -693,7 +693,6 @@ try {
   <div class="container">
     <figure>
       <img src="assets/teaser.svg" alt="Overview of Scale2Act">
-      <figcaption><b>Overview of Scale2Act.</b> Controlled studies (Study) inform data curation (Forge), yielding curated datasets (Atlas) and a pretrained world-action model (Σ). Bottom panels illustrate event-level annotations and real-robot training demonstrations.</figcaption>
     </figure>
   </div>
 </section>
@@ -740,7 +739,6 @@ try {
           </div>
           <figure>
             <img src="assets/coverage.svg" alt="Motion, scene and instruction feature coverage of selection recipes">
-            <figcaption>Motion, scene, and instruction-feature coverage. Gray cells: M coverage (%); colored cells: change from M in percentage points.</figcaption>
           </figure>
         </div>
       </details>
@@ -828,7 +826,6 @@ try {
           <p>A grid over R ∈ {10, 30, 50} h and E/R ∈ {1, 2, 4, 8} measures the marginal value of Ego pretraining at fixed Robot budget. Fitting ln L̂(E,R) over all 16 completed configurations (Pearson r = 0.990, R² = 0.980 in-sample) yields a separable surface: the log-loss is quadratic in the Ego fraction. The model minimum lies at E/R ≈ 31 (extrapolated); the smallest ratio within 0.1% of that minimum is ≈ 5.23 : 1. Composition-dependent scaling fits show steeper action-loss reduction at higher ratios (−0.253 at 1:1 → −0.299 at 8:1 per data doubling). Matched-total-data pairs (150 h and 90 h) favor the higher-Robot-share allocation.</p>
           <figure>
             <img src="assets/ratio_surface.png" alt="Fitted Robot-video loss surface over Ego and Robot hours">
-            <figcaption>Fitted Robot-video validation-loss surface over 0–500 Ego hours and 10–50 Robot hours; white circles mark the 16 observed configurations.</figcaption>
           </figure>
           <div class="pill-row">
             <span class="pill gain">≈5.23 : 1 within 0.1% of fitted min</span>
@@ -892,7 +889,6 @@ try {
     </div>
     <figure>
       <img src="assets/forge_overview.svg" alt="Overview of Scale2Act-Forge: quality checks, MSI diversity selection, event segmentation and instruction refinement">
-      <figcaption><b>Overview of Scale2Act-Forge.</b> Source-specific action and video checks establish a qualified episode pool. The motion, scene, and instruction (MSI) selector retains complete episodes under source duration budgets. Event segmentation and contextual instruction refinement provide event-level supervision for Scale2Act-Atlas.</figcaption>
     </figure>
   </div>
 </section>
@@ -905,7 +901,6 @@ try {
     </div>
     <figure>
       <img src="assets/atlas.png" alt="Scale2Act-Atlas five data sources">
-      <figcaption>Scale2Act-Atlas draws from five public egocentric and robot sources with per-source quality control and budgeted MSI selection.</figcaption>
     </figure>
     <div class="stat-row">
       <div class="stat"><div class="v">5</div><div class="l">public data sources</div></div>
@@ -979,7 +974,6 @@ try {
 
     <div class="card">
       <img src="assets/architecture.svg" alt="Scale2Act world-action model architecture">
-      <figcaption>Scale2Act world-action model architecture.</figcaption>
     </div>
 
     <div class="split-h" id="sigma-eval">
