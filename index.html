@@ -112,15 +112,17 @@ try {
   /* ---------- hero ---------- */
   header.hero {
     position: relative; isolation: isolate; overflow: hidden;
-    padding: 76px 0 80px; text-align: center; color: var(--ink); background: var(--bg);
+    min-height: min(840px, calc(100svh - 75px));
+    padding: clamp(32px, 5svh, 76px) 0 clamp(40px, 6svh, 80px);
+    text-align: center; color: var(--ink); background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
   .hero-scenes {
-    --film-gap: 12px;
+    --film-gap: 4px;
     position: absolute; inset: 0; z-index: -2; pointer-events: none;
     max-width: 1440px; margin-inline: auto; overflow: hidden;
-    display: grid; grid-template-rows: repeat(3, minmax(0, 1fr));
-    align-items: center; gap: 18px; padding: 24px 18px;
+    display: grid; grid-template-rows: repeat(4, max-content);
+    align-content: center; gap: var(--film-gap); padding: 16px 12px;
   }
   .film-row {
     min-width: 0; overflow: hidden; background: var(--film-bg);
@@ -128,28 +130,29 @@ try {
     box-shadow: 0 4px 18px rgba(17,17,17,.035);
   }
   .film-track {
-    display: flex; width: calc(300% + 3 * var(--film-gap));
+    display: flex; width: calc((100% + var(--film-gap)) * var(--film-count) * 2 / 5);
     animation: film-roll 48s linear infinite; animation-play-state: paused;
   }
   .film-row:nth-child(2) .film-track { animation-direction: reverse; animation-duration: 54s; }
   .film-row:nth-child(3) .film-track { animation-duration: 60s; }
+  .film-row:nth-child(4) .film-track { animation-direction: reverse; animation-duration: 56s; }
   .hero[data-motion="playing"] .film-track { animation-play-state: running; }
   .film-group {
     position: relative; display: flex; flex: 0 0 50%; align-items: center;
-    gap: var(--film-gap); padding: 14px var(--film-gap) 14px 0;
+    gap: var(--film-gap); padding: 6px var(--film-gap) 6px 0;
   }
   .film-group::before, .film-group::after {
-    content: ""; position: absolute; left: 0; right: 0; height: 4px;
+    content: ""; position: absolute; left: 0; right: 0; height: 2px;
     background: repeating-linear-gradient(90deg, var(--film-holes) 0 7px, transparent 7px 16px);
   }
-  .film-group::before { top: 4px; }
-  .film-group::after { bottom: 4px; }
+  .film-group::before { top: 2px; }
+  .film-group::after { bottom: 2px; }
   @keyframes film-roll {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
   }
   .hero-scenes video {
-    --film-frame-width: calc((100% - 5 * var(--film-gap)) / 6);
+    --film-frame-width: calc((100% - (var(--film-count) - 1) * var(--film-gap)) / var(--film-count));
     display: block; flex: 0 0 var(--film-frame-width); width: var(--film-frame-width);
     height: auto; aspect-ratio: 16 / 9; border-radius: 3px;
     object-fit: cover; background: var(--film-line); filter: saturate(.72) brightness(1.06);
@@ -396,12 +399,6 @@ try {
   footer a { color: var(--accent); text-decoration: none; }
 
   /* Dark surfaces preserve the contrast of diagrams and component accents. */
-  [data-theme="dark"] .hero-logo {
-    background: #fff; border-radius: 4px; box-shadow: 0 0 0 12px #fff;
-  }
-  [data-theme="dark"] nav .brand img {
-    background: #fff; border-radius: 3px; box-shadow: 0 0 0 4px #fff;
-  }
   [data-theme="dark"] .col { border-color: var(--line); }
   [data-theme="dark"] .col.c-study { background: #19283d; }
   [data-theme="dark"] .col.c-forge { background: #172e23; }
@@ -499,17 +496,17 @@ try {
     .nav-shell { gap: 12px; padding-inline: 16px; }
     .theme-toggle { width: 44px; padding: 10px; }
     .theme-label { display: none; }
-    header.hero { padding: 48px 0 68px; }
+    header.hero { min-height: 0; padding: 48px 0 68px; }
     .hero-panel { padding: 12px 0 20px; }
     .hero-logo { margin-bottom: 28px; }
     .hero-scenes {
-      --film-gap: 6px;
-      gap: 12px; padding: 24px 12px;
+      --film-gap: 2px;
+      padding: 12px 8px;
     }
-    .film-group { padding-block: 10px; }
-    .film-group::before, .film-group::after { height: 3px; background-size: 12px 100%; }
-    .film-group::before { top: 3px; }
-    .film-group::after { bottom: 3px; }
+    .film-group { padding-block: 4px; }
+    .film-group::before, .film-group::after { background-size: 12px 100%; }
+    .film-group::before { top: 1px; }
+    .film-group::after { bottom: 1px; }
     .hero::before {
       background:
         linear-gradient(180deg, rgb(var(--hero-rgb)), rgba(var(--hero-rgb),.16) 15%, rgba(var(--hero-rgb),.16) 85%, rgb(var(--hero-rgb))),
@@ -534,7 +531,7 @@ try {
 <nav>
  <div class="nav-shell">
   <div class="container">
-    <a class="brand" href="#" style="text-decoration:none;"><img src="assets/logo.png" alt="Scale2Act logo" width="2168" height="462"></a>
+    <a class="brand" href="#" style="text-decoration:none;"><img src="assets/logo-transparent.png" alt="Scale2Act logo" width="2400" height="525"></a>
     <a class="navlink" href="#abstract">Abstract</a>
     <div class="has-sub">
       <a class="navlink" href="#study">Study ▾</a>
@@ -567,7 +564,7 @@ try {
 
 <header class="hero">
   <div class="hero-scenes" aria-hidden="true">
-    <div class="film-row">
+    <div class="film-row" style="--film-count: 8;">
       <div class="film-track">
         <div class="film-group">
           <video muted loop playsinline preload="none" poster="assets/hero/egodex.jpg" data-src="assets/hero/egodex.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
@@ -576,10 +573,12 @@ try {
           <video muted loop playsinline preload="none" poster="assets/hero/agilex-tools.jpg" data-src="assets/hero/agilex-tools.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
           <video muted loop playsinline preload="none" poster="assets/hero/egoverseslices-cup.jpg" data-src="assets/hero/egoverseslices-cup.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
           <video muted loop playsinline preload="none" poster="assets/hero/tienkung-desk.jpg" data-src="assets/hero/tienkung-desk.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
+          <video muted loop playsinline preload="none" poster="assets/hero/egodex-chess.jpg" data-src="assets/hero/egodex-chess.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
+          <video muted loop playsinline preload="none" poster="assets/hero/agibot-snacks.jpg" data-src="assets/hero/agibot-snacks.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
         </div>
       </div>
     </div>
-    <div class="film-row">
+    <div class="film-row" style="--film-count: 7;">
       <div class="film-track">
         <div class="film-group">
           <video muted loop playsinline preload="none" poster="assets/hero/egostandard.jpg" data-src="assets/hero/egostandard.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
@@ -588,10 +587,11 @@ try {
           <video muted loop playsinline preload="none" poster="assets/hero/agibot-table.jpg" data-src="assets/hero/agibot-table.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
           <video muted loop playsinline preload="none" poster="assets/hero/egoverseslices-shirt.jpg" data-src="assets/hero/egoverseslices-shirt.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
           <video muted loop playsinline preload="none" poster="assets/hero/tienkung-blocks.jpg" data-src="assets/hero/tienkung-blocks.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
+          <video muted loop playsinline preload="none" poster="assets/hero/egostandard-folding.jpg" data-src="assets/hero/egostandard-folding.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
         </div>
       </div>
     </div>
-    <div class="film-row">
+    <div class="film-row" style="--film-count: 8;">
       <div class="film-track">
         <div class="film-group">
           <video muted loop playsinline preload="none" poster="assets/hero/egoverseslices.jpg" data-src="assets/hero/egoverseslices.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
@@ -600,13 +600,28 @@ try {
           <video muted loop playsinline preload="none" poster="assets/hero/agilex-box.jpg" data-src="assets/hero/agilex-box.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
           <video muted loop playsinline preload="none" poster="assets/hero/egodex-shirt.jpg" data-src="assets/hero/egodex-shirt.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
           <video muted loop playsinline preload="none" poster="assets/hero/agibot-kitchen.jpg" data-src="assets/hero/agibot-kitchen.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
+          <video muted loop playsinline preload="none" poster="assets/hero/agilex-snacks.jpg" data-src="assets/hero/agilex-snacks.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
+          <video muted loop playsinline preload="none" poster="assets/hero/egoverseslices-string.jpg" data-src="assets/hero/egoverseslices-string.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
+        </div>
+      </div>
+    </div>
+    <div class="film-row" style="--film-count: 7;">
+      <div class="film-track">
+        <div class="film-group">
+          <video muted loop playsinline preload="none" poster="assets/hero/egodex-batteries.jpg" data-src="assets/hero/egodex-batteries.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
+          <video muted loop playsinline preload="none" poster="assets/hero/agibot-folding.jpg" data-src="assets/hero/agibot-folding.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
+          <video muted loop playsinline preload="none" poster="assets/hero/egostandard-shelf.jpg" data-src="assets/hero/egostandard-shelf.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
+          <video muted loop playsinline preload="none" poster="assets/hero/agilex-usb.jpg" data-src="assets/hero/agilex-usb.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
+          <video muted loop playsinline preload="none" poster="assets/hero/egoverseslices-blouse.jpg" data-src="assets/hero/egoverseslices-blouse.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
+          <video muted loop playsinline preload="none" poster="assets/hero/tienkung-fruit.jpg" data-src="assets/hero/tienkung-fruit.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
+          <video muted loop playsinline preload="none" poster="assets/hero/tienkung-drinks.jpg" data-src="assets/hero/tienkung-drinks.mp4" width="640" height="360" disablepictureinpicture disableremoteplayback></video>
         </div>
       </div>
     </div>
   </div>
   <div class="container">
    <div class="hero-panel">
-    <img class="hero-logo" src="assets/logo.png" alt="Scale2Act" width="2168" height="462" fetchpriority="high">
+    <img class="hero-logo" src="assets/logo-transparent.png" alt="Scale2Act" width="2400" height="525" fetchpriority="high">
     <div class="venue-tag">ICML 2027 Submission · Anonymous Draft</div>
     <h1>Exploring Efficient Embodied Pretraining Recipe with Egocentric and Robot Experience</h1>
     <p class="subtitle">A controlled study of embodied pretraining recipes, a unified data curation pipeline, a curated dataset family, and a world-action model — turning egocentric human experience into robot capability.</p>
@@ -1100,9 +1115,10 @@ try {
 (() => {
   const hero = document.querySelector('.hero');
   const scenes = hero.querySelector('.hero-scenes');
-  scenes.querySelectorAll('.film-group').forEach((group, row) => {
-    group.querySelectorAll('video').forEach((video, column) => {
-      video.dataset.phase = (row * 6 + column) * .37;
+  let clipIndex = 0;
+  scenes.querySelectorAll('.film-group').forEach(group => {
+    group.querySelectorAll('video').forEach(video => {
+      video.dataset.phase = clipIndex++ * .37;
     });
     group.parentElement.append(group.cloneNode(true));
   });
