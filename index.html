@@ -493,6 +493,8 @@ try {
     font-size: 30px; font-weight: 700; letter-spacing: .01em; line-height: 1.2;
   }
   .split-h p { font-size: 15px; color: var(--muted); line-height: 1.7; margin: 0; }
+  /* question-style sub-headings (Study P1/P2/P3): longer text, slightly smaller */
+  .split-h.q h3 { font-size: 23px; line-height: 1.35; }
   @media (max-width: 760px) {
     .split-h { grid-template-columns: 1fr; gap: 10px; }
     .sec-head { grid-template-columns: 1fr; gap: 12px; }
@@ -672,9 +674,9 @@ try {
       <p class="sec-sub">Six controlled study axes organized around three connected questions. Each axis varies one recipe choice under a shared protocol: RoboTwin downstream SFT, 50 tasks × 50 trials per setting (2,500 trials), reporting Clean (C2C) and Randomized (C2R) success rates.</p>
     </div>
 
-    <div class="split-h" id="study-p1">
-      <h3>P1 · Selection Criteria</h3>
-      <p><em>What criteria should be used to select egocentric and robot data for pretraining?</em> Coverage studies comparing selection recipes at equal duration budgets.</p>
+    <div class="split-h q" id="study-p1">
+      <h3>P1 · What criteria should be used to select egocentric and robot data for pretraining?</h3>
+      <p>Coverage studies comparing selection recipes at equal duration budgets.</p>
     </div>
 
     <div class="findings">
@@ -713,9 +715,9 @@ try {
       </details>
     </div>
 
-    <div class="split-h" id="study-p2">
-      <h3>P2 · Supervision Signals</h3>
-      <p><em>What supervision signals should egocentric data provide for pretraining?</em> Ego-action loss weighting and the coordinate frame of end-effector targets.</p>
+    <div class="split-h q" id="study-p2">
+      <h3>P2 · What supervision signals should egocentric data provide for pretraining?</h3>
+      <p>Ego-action loss weighting and the coordinate frame of end-effector targets.</p>
     </div>
 
     <div class="findings">
@@ -751,9 +753,9 @@ try {
       </details>
     </div>
 
-    <div class="split-h" id="study-p3">
-      <h3>P3 · Integration Recipe</h3>
-      <p><em>How can egocentric and robot data be effectively integrated into pretraining?</em> Training order, the Ego:Robot ratio response surface, data scaling at fixed composition, and transfer across model scales.</p>
+    <div class="split-h q" id="study-p3">
+      <h3>P3 · How can egocentric and robot data be effectively integrated into pretraining?</h3>
+      <p>Training order, the Ego:Robot ratio response surface, data scaling at fixed composition, and transfer across model scales.</p>
     </div>
 
     <div class="findings">
