@@ -887,31 +887,9 @@ try {
       <h2><span class="tick">▍</span>Scale2Act-Forge: Unified Data Curation</h2>
       <p class="sec-sub">Forge turns heterogeneous human and robot episodes into curated, annotated training data through four stages.</p>
     </div>
-    <div class="steps">
-      <div class="step tint-forge">
-        <div class="ico">①</div>
-        <h3>Source-specific quality control</h3>
-        <p>Video readability, temporal consistency, action-schema and trajectory validity, camera-motion and hand-track coverage for egocentric sources. Thresholds are per-source; reports record acceptance and failure reasons.</p>
-      </div>
-      <div class="step tint-forge">
-        <div class="ico">②</div>
-        <h3>MSI diversity selection</h3>
-        <p>Budgeted greedy selection maximizing marginal motion–scene–instruction coverage gain per actual second: F<sub>MSI</sub> = ⅓(C<sub>V</sub> + C<sub>T</sub> + C<sub>D</sub>), per-source duration budgets, complete episodes.</p>
-      </div>
-      <div class="step tint-forge">
-        <div class="ico">③</div>
-        <h3>Event segmentation &amp; instruction refinement</h3>
-        <p>A VLM segments episodes into manipulation events with timestamps and provisional instructions; optional neighbor-context refinement corrects action, object, and destination labels.</p>
-      </div>
-      <div class="step tint-forge">
-        <div class="ico">④</div>
-        <h3>Native-time adaptation</h3>
-        <p>Training windows bind to segment-local instructions on native timestamps; validity masks exclude padded targets; human and robot end-effector targets share the camera-coordinate convention. Versioned manifests make every build reproducible.</p>
-      </div>
-    </div>
-    <figure style="margin-top:22px;">
-      <img src="assets/segments.png" alt="Event-level subtask annotations for an egocentric and a robot episode">
-      <figcaption>Event-level subtask annotations for a human EgoDex episode (top) and a robot AgileX episode (bottom), with timestamps and instructions per interval.</figcaption>
+    <figure>
+      <img src="assets/forge_overview.png" alt="Overview of Scale2Act-Forge: quality checks, MSI diversity selection, event segmentation and instruction refinement">
+      <figcaption><b>Overview of Scale2Act-Forge.</b> Source-specific action and video checks establish a qualified episode pool. The motion, scene, and instruction (MSI) selector retains complete episodes under source duration budgets. Event segmentation and contextual instruction refinement provide event-level supervision for Scale2Act-Atlas.</figcaption>
     </figure>
   </div>
 </section>
