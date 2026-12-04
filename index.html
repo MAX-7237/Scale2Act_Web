@@ -455,7 +455,7 @@ try {
   nav .container { height: 74px; }
   h2 { font-size: clamp(36px, 4.2vw, 54px); }
   .sec-head { margin-bottom: 24px; }
-  #abstract .sec-head { display: block; text-align: center; }
+  #abstract .sec-head { display: block; text-align: center; margin-bottom: 10px; }
   .sec-sub { font-size: 17px; line-height: 1.8; }
   .prose { max-width: 880px; }
   .prose p { font-size: 17.5px; line-height: 1.9; }
@@ -463,7 +463,9 @@ try {
 
   /* ---------- readability boost: larger, clearer text ---------- */
   body { font-size: 17.5px; }
-  .prose { max-width: 1120px; }
+  .prose { max-width: 960px; }
+  #abstract { padding-top: 42px; }
+  #abstract .prose { margin-top: 0; }
   .prose p { font-size: 19.5px; line-height: 1.9; }
   .sec-sub { font-size: 18.5px; line-height: 1.8; }
   nav a.navlink { font-size: 16px; }
