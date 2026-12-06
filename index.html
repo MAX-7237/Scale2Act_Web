@@ -597,6 +597,7 @@ try {
       <a class="navlink" href="#sigma">Scale2Act-Σ ▾</a>
       <div class="nav-drop">
         <a href="#sigma-data">Training Data</a>
+        <a href="#sigma-compute">Pretraining Compute</a>
         <a href="#sigma-arch">Model Architecture</a>
         <a href="#sigma-eval">Evaluation</a>
       </div>
@@ -977,6 +978,37 @@ try {
       </div>
 
       <div class="dash-detail" id="sigmaDetail"></div>
+    </div>
+
+    <div class="split-h" id="sigma-compute">
+      <h3>Pretraining Compute</h3>
+      <p>OpenWAM Sigma6600 v8 · 120 × A800 · video and action tokens.</p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><div class="v">265.22B</div><div class="l">video + action tokens over the full run</div></div>
+      <div class="stat"><div class="v">7.44 × 10<sup>21</sup></div><div class="l">estimated training FLOPs over the full run</div></div>
+      <div class="stat"><div class="v">36.1%</div><div class="l">84,830 / 234,928 steps completed</div></div>
+    </div>
+
+    <div class="card">
+      <p><strong>Progress as of December 7, 2026, 00:10 (Beijing time).</strong>
+        The run had processed 95.77B video and action tokens, corresponding to an estimated 2.69 × 10<sup>21</sup> FLOPs.
+        <a href="https://console.bce.baidu.com/aihc/#/job/detail/job-lynovg3em3g1?poolId=cce-pmm1yohj">AIHC job</a></p>
+      <p><strong>Video · 360 tokens per sample.</strong> Each 33-frame window contributes 9 frames sampled at stride 4.
+        Wan VAE yields 3 temporal positions. For 384 × 320 frames, the VAE and DiT patch embedding produce a 12 × 10 spatial grid, for 3 × 12 × 10 = 360 tokens.</p>
+      <p><strong>Action · 32 tokens per sample.</strong> Each time slot contains an 80-dimensional action vector.
+        Padded slots count toward the input length and are masked out of supervision.</p>
+      <p><strong>Total · 392 tokens per sample.</strong> The global batch of 2,880 gives about 1.129M tokens per step.
+        The full 234,928-step schedule corresponds to 676.59M sample presentations, 243.57B video tokens, and 21.65B action tokens.
+        Text conditioning uses cached UMT5 embeddings. Counting text tokens requires summing the valid sequence lengths in the cache.</p>
+      <p><strong>Compute estimate.</strong> The log records 6.021B trainable parameters, with 5.000B in the video backbone and 1.021B in the action branch.
+        The forward and backward estimate uses <code>6 × (5.000B × 360 + 1.021B × 32)</code>, yielding about 11.0 TFLOPs per sample and 31.7 PFLOPs per step.</p>
+      <p><strong>Throughput.</strong> The three latest log entries at the snapshot show 0.299–0.314 steps/s,
+        or 861–904 samples/s and 338,000–354,000 video and action tokens/s.
+        The same estimate gives 9.47–9.94 PFLOP/s across the 120 A800 GPUs.</p>
+      <p>The FLOP estimate uses parameter counts and sequence lengths. It excludes separate accounting for online VAE,
+        attention matrix operations, and text-conditioning overhead. The FLOP/s figures are derived from log throughput and have no hardware profiler measurements.</p>
     </div>
 
     <div class="split-h" id="sigma-arch">
